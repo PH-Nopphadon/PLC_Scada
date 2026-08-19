@@ -1,0 +1,18 @@
+name: influxdb3-plc
+services:
+  influxdb3-core:
+    container_name: influxdb3-core
+    image: influxdb:3-core
+    ports:
+      - "8181:8181"
+    volumes:
+      - ./data:/var/lib/influxdb3/data
+      - ./admin-token.json:/var/lib/influxdb3/admin-token.json
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+      - --admin-token-file=/var/lib/influxdb3/admin-token.json
+    restart: unless-stopped

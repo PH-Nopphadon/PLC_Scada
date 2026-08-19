@@ -1,0 +1,37 @@
+# =========================================================================
+# Git Ignore Rules for AI_pump Project
+# =========================================================================
+
+# 1. Large Data Files & Backups (ไฟล์ข้อมูลขนาดใหญ่และไฟล์สำรองข้อมูล)
+*.csv
+*.xlsx
+*.7z
+*.zip
+*.rar
+*.tar.gz
+db_export_*.csv
+csv_backups/
+
+# 2. Database Data Directories (โฟลเดอร์เก็บข้อมูลของฐานข้อมูล)
+# ละเว้นโฟลเดอร์ข้อมูลของ InfluxDB ที่ถูกรันผ่าน Docker หรือเครื่องโลคอล
+infulxDB/data/
+
+# 3. Python Cache & Virtual Environments (แคชของ Python และ Environment)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+
+# 4. Sensitive Files / Tokens (ไฟล์เก็บโทเค็นและรหัสผ่าน)
+# ละเว้นไฟล์ token ของ InfluxDB เพื่อความปลอดภัย
+infulxDB/admin-token.json
+
+# 5. OS & IDE System Files (ไฟล์ระบบ)
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
